@@ -1,0 +1,813 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clínica OdontoSalud - Centro Odontológico & Estético</title>
+    <meta name="description" content="Especialistas en odontología integral, estética dental, ortodoncia invisible e implantes con tecnología 3D y atención sin dolor.">
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Tailwind CSS Configuration for Custom Keyframes & Fonts -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            50: '#f0f9ff',
+                            100: '#e0f2fe',
+                            500: '#0ea5e9',
+                            600: '#0284c7',
+                            700: '#0369a1',
+                        }
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                        },
+                        pulseSlow: {
+                            '0%, 100%': { opacity: 1 },
+                            '50%': { opacity: 0.85 },
+                        }
+                    },
+                    animation: {
+                        float: 'float 4s ease-in-out infinite',
+                        'float-delayed': 'float 4s ease-in-out 2s infinite',
+                        'pulse-slow': 'pulseSlow 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <!-- Google Fonts: Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- FontAwesome CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased selection:bg-sky-500 selection:text-white">
+
+    <!-- ========================================== -->
+    <!-- 1. TOPBAR DE URGENCIAS Y INFORMACIÓN      -->
+    <!-- ========================================== -->
+    <div class="bg-sky-600 text-white text-sm py-2 px-4 shadow-inner">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-2 sm:gap-4">
+            
+            <!-- Izquierda: Urgencias 24hs -->
+            <div class="flex items-center gap-2 font-medium">
+                <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-red-500 text-white animate-pulse text-xs shadow-sm">
+                    <i class="fa-solid fa-phone-volume"></i>
+                </span>
+                <span class="tracking-wide">
+                    <strong>Urgencias 24hs:</strong> 
+                    <a href="tel:+541100000000" class="hover:underline font-semibold text-sky-100">+54 11 0000-0000</a>
+                </span>
+            </div>
+
+            <!-- Derecha: Ubicación y Horarios -->
+            <div class="flex items-center gap-4 text-xs sm:text-sm text-sky-100 flex-wrap justify-center">
+                <div class="flex items-center gap-1.5">
+                    <i class="fa-solid fa-location-dot text-sky-200"></i>
+                    <span>Av. Santa Fe 1234, CABA</span>
+                </div>
+                <span class="hidden md:inline text-sky-400">|</span>
+                <div class="flex items-center gap-1.5">
+                    <i class="fa-solid fa-clock text-sky-200"></i>
+                    <span>Lun - Sáb: 08:00 a 20:00 hs</span>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- 2. HEADER / NAVBAR PRINCIPAL              -->
+    <!-- ========================================== -->
+    <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md shadow-sm border-b border-sky-100/60 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                
+                <!-- Logo de la Clínica -->
+                <a href="#" class="flex items-center gap-3 group focus:outline-none focus:ring-2 focus:ring-sky-500 rounded-xl p-1">
+                    <div class="w-11 h-11 rounded-2xl bg-gradient-to-tr from-sky-600 to-teal-400 text-white flex items-center justify-center shadow-lg shadow-sky-500/25 group-hover:scale-105 transition-transform duration-300">
+                        <i class="fa-solid fa-tooth text-2xl"></i>
+                    </div>
+                    <div class="flex flex-col">
+                        <span class="text-xl sm:text-2xl font-extrabold tracking-tight text-slate-900 leading-none">
+                            Clínica <span class="bg-gradient-to-r from-sky-600 to-teal-500 bg-clip-text text-transparent">OdontoSalud</span>
+                        </span>
+                        <span class="text-[10px] uppercase tracking-widest font-bold text-slate-400 mt-1">Centro Odontológico & Estético</span>
+                    </div>
+                </a>
+
+                <!-- Navegación Desktop -->
+                <nav class="hidden md:flex items-center space-x-8 font-semibold text-slate-600 text-sm">
+                    <a href="#inicio" class="text-sky-600 font-bold transition-colors relative py-1 after:absolute after:bottom-0 after:left-0 after:w-full after:h-0.5 after:bg-sky-600 after:rounded-full">Inicio</a>
+                    <a href="#tratamientos" class="hover:text-sky-600 transition-colors py-1">Tratamientos</a>
+                    <a href="#profesionales" class="hover:text-sky-600 transition-colors py-1">Profesionales</a>
+                    <a href="#instalaciones" class="hover:text-sky-600 transition-colors py-1">Instalaciones</a>
+                    <a href="#contacto" class="hover:text-sky-600 transition-colors py-1">Contacto</a>
+                </nav>
+
+                <!-- Botón Solicitud de Turno WhatsApp -->
+                <div class="hidden sm:flex items-center gap-3">
+                    <a href="https://wa.me/541100000000?text=Hola,%20quisiera%20solicitar%20un%20turno" 
+                       target="_blank" 
+                       rel="noopener noreferrer"
+                       class="inline-flex items-center gap-2.5 bg-emerald-500 hover:bg-emerald-600 text-white px-5 py-2.5 rounded-full font-bold shadow-lg shadow-emerald-500/25 hover:shadow-emerald-500/40 hover:-translate-y-0.5 transition-all duration-300 text-sm tracking-wide">
+                        <i class="fa-brands fa-whatsapp text-lg"></i>
+                        <span>Solicitar Turno</span>
+                    </a>
+                </div>
+
+                <!-- Botón menú Mobile (Hamburguesa) -->
+                <div class="flex md:hidden items-center">
+                    <button type="button" 
+                            id="mobile-menu-btn"
+                            class="text-slate-600 hover:text-sky-600 p-2 rounded-lg focus:outline-none focus:ring-2 focus:ring-sky-500" 
+                            aria-label="Abrir menú de navegación">
+                        <i class="fa-solid fa-bars text-2xl"></i>
+                    </button>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Menú Desplegable Mobile -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-b border-sky-100 px-4 pt-2 pb-6 space-y-3">
+            <a href="#inicio" class="block py-2 text-sky-600 font-bold border-l-4 border-sky-600 pl-3 bg-sky-50/50 rounded-r-lg">Inicio</a>
+            <a href="#tratamientos" class="block py-2 text-slate-600 hover:text-sky-600 font-medium pl-3">Tratamientos</a>
+            <a href="#profesionales" class="block py-2 text-slate-600 hover:text-sky-600 font-medium pl-3">Profesionales</a>
+            <a href="#instalaciones" class="block py-2 text-slate-600 hover:text-sky-600 font-medium pl-3">Instalaciones</a>
+            <a href="#contacto" class="block py-2 text-slate-600 hover:text-sky-600 font-medium pl-3">Contacto</a>
+            <div class="pt-3 border-t border-slate-100">
+                <a href="https://wa.me/541100000000?text=Hola,%20quisiera%20solicitar%20un%20turno" 
+                   target="_blank"
+                   class="flex items-center justify-center gap-2 bg-emerald-500 text-white py-3 rounded-xl font-bold shadow-md">
+                    <i class="fa-brands fa-whatsapp text-xl"></i>
+                    <span>Solicitar Turno WhatsApp</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- ========================================== -->
+    <!-- 3. HERO SECTION (PANTALLA PRINCIPAL)       -->
+    <!-- ========================================== -->
+    <section id="inicio" class="relative bg-gradient-to-br from-sky-50 via-white to-sky-50/50 py-12 md:py-20 lg:py-24 overflow-hidden">
+        
+        <!-- Elementos decorativos de fondo con desenfoque suave -->
+        <div class="absolute top-1/4 right-0 w-96 h-96 bg-sky-200/40 rounded-full blur-3xl -z-10 pointer-events-none animate-pulse-slow"></div>
+        <div class="absolute bottom-10 left-10 w-80 h-80 bg-teal-100/50 rounded-full blur-3xl -z-10 pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+                
+                <!-- Columna Izquierda: Texto principal & Llamados a la Acción (7 columnas en desktop) -->
+                <div class="lg:col-span-7 space-y-6 sm:space-y-8 text-center lg:text-left">
+                    
+                    <!-- Pill / Badge Superior -->
+                    <div class="inline-flex items-center gap-2 bg-sky-100/80 text-sky-800 border border-sky-200/80 px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold tracking-wide shadow-sm">
+                        <i class="fa-solid fa-wand-magic-sparkles text-sky-600"></i>
+                        <span>Odontología de Vanguardia & Estética Dental</span>
+                    </div>
+
+                    <!-- Título Principal H1 -->
+                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-slate-900 leading-[1.15] tracking-tight">
+                        Diseñamos la <span class="bg-gradient-to-r from-sky-600 via-sky-500 to-teal-500 bg-clip-text text-transparent">sonrisa saludable</span> que te mereces
+                    </h1>
+
+                    <!-- Subtítulo Enfocado -->
+                    <p class="text-base sm:text-lg lg:text-xl text-slate-600 leading-relaxed max-w-2xl mx-auto lg:mx-0 font-normal">
+                        Sumérgete en una experiencia odontológica moderna con <strong class="text-slate-800 font-semibold">tecnología sin dolor</strong>. Especialistas en <strong class="text-slate-800 font-semibold">ortodoncia invisible</strong>, <strong class="text-slate-800 font-semibold">implantes dentales guiados</strong> y diseño de sonrisa con atención personalizada.
+                    </p>
+
+                    <!-- Botones de Acción principales -->
+                    <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-center lg:justify-start gap-4 pt-2">
+                        <!-- Botón Principal -->
+                        <a href="#contacto" 
+                           class="inline-flex items-center justify-center gap-3 bg-gradient-to-r from-sky-600 to-teal-500 hover:from-sky-700 hover:to-teal-600 text-white font-bold px-8 py-4 rounded-2xl shadow-xl shadow-sky-600/25 hover:shadow-sky-600/40 hover:-translate-y-0.5 transition-all duration-300 text-base">
+                            <i class="fa-solid fa-calendar-check text-lg"></i>
+                            <span>Pedir Turno Online</span>
+                        </a>
+
+                        <!-- Botón Secundario -->
+                        <a href="#tratamientos" 
+                           class="inline-flex items-center justify-center gap-2.5 bg-white hover:bg-slate-50 text-slate-700 font-bold px-8 py-4 rounded-2xl border border-slate-200 shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all duration-300 text-base">
+                            <i class="fa-solid fa-tooth text-sky-500"></i>
+                            <span>Nuestros Tratamientos</span>
+                        </a>
+                    </div>
+
+                    <!-- Indicadores de Confianza / Highlights -->
+                    <div class="pt-6 border-t border-slate-200/60 grid grid-cols-3 gap-4 max-w-lg mx-auto lg:mx-0 text-left">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-xl bg-sky-100 text-sky-600 flex items-center justify-center text-lg shrink-0">
+                                <i class="fa-solid fa-user-shield"></i>
+                            </div>
+                            <div>
+                                <span class="block font-bold text-slate-800 text-sm leading-tight">+15.000</span>
+                                <span class="text-xs text-slate-500">Pacientes Felices</span>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-xl bg-amber-100 text-amber-600 flex items-center justify-center text-lg shrink-0">
+                                <i class="fa-solid fa-star"></i>
+                            </div>
+                            <div>
+                                <span class="block font-bold text-slate-800 text-sm leading-tight">4.9 / 5.0</span>
+                                <span class="text-xs text-slate-500">Valoración</span>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-xl bg-teal-100 text-teal-600 flex items-center justify-center text-lg shrink-0">
+                                <i class="fa-solid fa-face-smile"></i>
+                            </div>
+                            <div>
+                                <span class="block font-bold text-slate-800 text-sm leading-tight">100%</span>
+                                <span class="text-xs text-slate-500">Sin Dolor</span>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Columna Derecha: Imagen Profesional con Badges Flotantes (5 columnas en desktop) -->
+                <div class="lg:col-span-5 relative mt-6 lg:mt-0">
+                    <div class="relative mx-auto max-w-md lg:max-w-none">
+                        
+                        <!-- Marco de la imagen principal -->
+                        <div class="relative rounded-3xl overflow-hidden shadow-2xl shadow-sky-900/15 border-4 border-white group">
+                            <img src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=800&q=80" 
+                                 alt="Consultorio Odontológico Moderno Clínica OdontoSalud" 
+                                 class="w-full h-[420px] sm:h-[500px] object-cover object-center transform group-hover:scale-105 transition-transform duration-700 ease-out" />
+                            <div class="absolute inset-0 bg-gradient-to-t from-slate-900/30 via-transparent to-transparent"></div>
+                        </div>
+
+                        <!-- Badge Flotante 1: Atención Obra Social -->
+                        <div class="absolute -top-4 -left-2 sm:-left-6 bg-white/95 backdrop-blur-md p-3.5 sm:p-4 rounded-2xl shadow-xl border border-sky-100 flex items-center gap-3.5 animate-float z-10">
+                            <div class="w-11 h-11 rounded-xl bg-emerald-100 text-emerald-600 flex items-center justify-center text-xl shrink-0 shadow-inner">
+                                <i class="fa-solid fa-id-card"></i>
+                            </div>
+                            <div>
+                                <span class="block text-[11px] uppercase tracking-wider text-slate-400 font-bold">Colectivos & Mutuas</span>
+                                <span class="block text-sm font-bold text-slate-800">Atención Obra Social</span>
+                            </div>
+                        </div>
+
+                        <!-- Badge Flotante 2: Tecnología 3D -->
+                        <div class="absolute -bottom-4 -right-2 sm:-right-6 bg-white/95 backdrop-blur-md p-3.5 sm:p-4 rounded-2xl shadow-xl border border-sky-100 flex items-center gap-3.5 animate-float-delayed z-10">
+                            <div class="w-11 h-11 rounded-xl bg-sky-100 text-sky-600 flex items-center justify-center text-xl shrink-0 shadow-inner">
+                                <i class="fa-solid fa-cube"></i>
+                            </div>
+                            <div>
+                                <span class="block text-[11px] uppercase tracking-wider text-slate-400 font-bold">Escáner Intraoral</span>
+                                <span class="block text-sm font-bold text-slate-800">Tecnología 3D</span>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- 4. SECCIÓN NUESTROS TRATAMIENTOS          -->
+    <!-- ========================================== -->
+    <section id="tratamientos" class="py-16 md:py-24 bg-slate-50 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <!-- Encabezado de Sección -->
+            <div class="text-center max-w-3xl mx-auto space-y-4 mb-16">
+                <span class="text-sky-600 font-semibold tracking-wider uppercase text-sm block">
+                    ESPECIALIDADES MÉDICAS
+                </span>
+                <h2 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 tracking-tight">
+                    Soluciones Integrales para Tu Salud Bucal
+                </h2>
+                <p class="text-base sm:text-lg text-slate-600 leading-relaxed">
+                    Contamos con tecnología de última generación y un equipo multidisciplinario enfocado en devolverte una sonrisa sana, funcional y estética con la máxima comodidad.
+                </p>
+            </div>
+
+            <!-- Grilla de Tratamientos (3 columnas desktop, 1 en mobile) -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                
+                <!-- Tarjeta 1: Ortodoncia e Invisalign -->
+                <div class="bg-white rounded-2xl p-8 border border-slate-100 shadow-sm hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300 flex flex-col justify-between group">
+                    <div class="space-y-5">
+                        <div class="w-16 h-16 bg-sky-100 text-sky-600 rounded-full flex items-center justify-center text-2xl group-hover:bg-sky-600 group-hover:text-white transition-colors duration-300">
+                            <i class="fa-solid fa-teeth-open"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-800 group-hover:text-sky-600 transition-colors">
+                            Ortodoncia e Invisalign
+                        </h3>
+                        <p class="text-slate-600 text-sm leading-relaxed">
+                            Alineación dental avanzada con alineadores invisibles removibles y brackets estéticos de máxima precisión para niños, jóvenes y adultos.
+                        </p>
+                        <ul class="space-y-2 pt-2 border-t border-slate-100 text-sm text-slate-700 font-medium">
+                            <li class="flex items-center gap-2">
+                                <i class="fa-solid fa-circle-check text-emerald-500"></i>
+                                <span>Alineadores 100% invisibles</span>
+                            </li>
+                            <li class="flex items-center gap-2">
+                                <i class="fa-solid fa-circle-check text-emerald-500"></i>
+                                <span>Planificación digital 3D</span>
+                            </li>
+                            <li class="flex items-center gap-2">
+                                <i class="fa-solid fa-circle-check text-emerald-500"></i>
+                                <span>Sin molestias ni alambres</span>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="pt-6 mt-6 border-t border-slate-100">
+                        <a href="https://wa.me/541100000000?text=Hola,%20quisiera%20consultar%20por%20Ortodoncia%20e%20Invisalign" 
+                           target="_blank" 
+                           rel="noopener noreferrer"
+                           class="inline-flex items-center gap-2 font-bold text-sky-600 group-hover:text-teal-600 transition-colors text-sm">
+                            <span>Consultar por WhatsApp</span>
+                            <i class="fa-solid fa-arrow-right transform group-hover:translate-x-1.5 transition-transform duration-300"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Tarjeta 2: Implantes Dentales -->
+                <div class="bg-white rounded-2xl p-8 border border-slate-100 shadow-sm hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300 flex flex-col justify-between group">
+                    <div class="space-y-5">
+                        <div class="w-16 h-16 bg-sky-100 text-sky-600 rounded-full flex items-center justify-center text-2xl group-hover:bg-sky-600 group-hover:text-white transition-colors duration-300">
+                            <i class="fa-solid fa-tooth"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-800 group-hover:text-sky-600 transition-colors">
+                            Implantes Dentales
+                        </h3>
+                        <p class="text-slate-600 text-sm leading-relaxed">
+                            Recupera la funcionalidad y estética de tus piezas dentales con tecnología de carga inmediata y titanio de grado médico de alta durabilidad.
+                        </p>
+                        <ul class="space-y-2 pt-2 border-t border-slate-100 text-sm text-slate-700 font-medium">
+                            <li class="flex items-center gap-2">
+                                <i class="fa-solid fa-circle-check text-emerald-500"></i>
+                                <span>Cirugía guiada por computadora</span>
+                            </li>
+                            <li class="flex items-center gap-2">
+                                <i class="fa-solid fa-circle-check text-emerald-500"></i>
+                                <span>Implantes de carga inmediata</span>
+                            </li>
+                            <li class="flex items-center gap-2">
+                                <i class="fa-solid fa-circle-check text-emerald-500"></i>
+                                <span>Garantía escrita de por vida</span>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="pt-6 mt-6 border-t border-slate-100">
+                        <a href="https://wa.me/541100000000?text=Hola,%20quisiera%20consultar%20por%20Implantes%20Dentales" 
+                           target="_blank" 
+                           rel="noopener noreferrer"
+                           class="inline-flex items-center gap-2 font-bold text-sky-600 group-hover:text-teal-600 transition-colors text-sm">
+                            <span>Consultar por WhatsApp</span>
+                            <i class="fa-solid fa-arrow-right transform group-hover:translate-x-1.5 transition-transform duration-300"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Tarjeta 3: Estética y Blanqueamiento -->
+                <div class="bg-white rounded-2xl p-8 border border-slate-100 shadow-sm hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300 flex flex-col justify-between group">
+                    <div class="space-y-5">
+                        <div class="w-16 h-16 bg-sky-100 text-sky-600 rounded-full flex items-center justify-center text-2xl group-hover:bg-sky-600 group-hover:text-white transition-colors duration-300">
+                            <i class="fa-solid fa-wand-magic-sparkles"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-800 group-hover:text-sky-600 transition-colors">
+                            Estética y Blanqueamiento
+                        </h3>
+                        <p class="text-slate-600 text-sm leading-relaxed">
+                            Diseño de sonrisa personalizado mediante carillas de porcelana ultra finas y blanqueamiento dental LED en una sola sesión clínica.
+                        </p>
+                        <ul class="space-y-2 pt-2 border-t border-slate-100 text-sm text-slate-700 font-medium">
+                            <li class="flex items-center gap-2">
+                                <i class="fa-solid fa-circle-check text-emerald-500"></i>
+                                <span>Blanqueamiento LED en 45 min</span>
+                            </li>
+                            <li class="flex items-center gap-2">
+                                <i class="fa-solid fa-circle-check text-emerald-500"></i>
+                                <span>Carillas de porcelana premium</span>
+                            </li>
+                            <li class="flex items-center gap-2">
+                                <i class="fa-solid fa-circle-check text-emerald-500"></i>
+                                <span>Resultados naturales e inmediatos</span>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="pt-6 mt-6 border-t border-slate-100">
+                        <a href="https://wa.me/541100000000?text=Hola,%20quisiera%20consultar%20por%20Est%C3%A9tica%20y%20Blanqueamiento" 
+                           target="_blank" 
+                           rel="noopener noreferrer"
+                           class="inline-flex items-center gap-2 font-bold text-sky-600 group-hover:text-teal-600 transition-colors text-sm">
+                            <span>Consultar por WhatsApp</span>
+                            <i class="fa-solid fa-arrow-right transform group-hover:translate-x-1.5 transition-transform duration-300"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Tarjeta 4: Odontopediatría -->
+                <div class="bg-white rounded-2xl p-8 border border-slate-100 shadow-sm hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300 flex flex-col justify-between group">
+                    <div class="space-y-5">
+                        <div class="w-16 h-16 bg-sky-100 text-sky-600 rounded-full flex items-center justify-center text-2xl group-hover:bg-sky-600 group-hover:text-white transition-colors duration-300">
+                            <i class="fa-solid fa-child-reaching"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-800 group-hover:text-sky-600 transition-colors">
+                            Odontopediatría
+                        </h3>
+                        <p class="text-slate-600 text-sm leading-relaxed">
+                            Cuidado de la salud bucal infantil con profesionales capacitados en odontología lúdica, adaptada a cada etapa de crecimiento de los más pequeños.
+                        </p>
+                        <ul class="space-y-2 pt-2 border-t border-slate-100 text-sm text-slate-700 font-medium">
+                            <li class="flex items-center gap-2">
+                                <i class="fa-solid fa-circle-check text-emerald-500"></i>
+                                <span>Ambiente cálido sin estrés</span>
+                            </li>
+                            <li class="flex items-center gap-2">
+                                <i class="fa-solid fa-circle-check text-emerald-500"></i>
+                                <span>Prevención y selladores dentales</span>
+                            </li>
+                            <li class="flex items-center gap-2">
+                                <i class="fa-solid fa-circle-check text-emerald-500"></i>
+                                <span>Educación en higiene bucal</span>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="pt-6 mt-6 border-t border-slate-100">
+                        <a href="https://wa.me/541100000000?text=Hola,%20quisiera%20consultar%20por%20Odontopediatr%C3%ADa" 
+                           target="_blank" 
+                           rel="noopener noreferrer"
+                           class="inline-flex items-center gap-2 font-bold text-sky-600 group-hover:text-teal-600 transition-colors text-sm">
+                            <span>Consultar por WhatsApp</span>
+                            <i class="fa-solid fa-arrow-right transform group-hover:translate-x-1.5 transition-transform duration-300"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Tarjeta 5: Endodoncia y Periodoncia -->
+                <div class="bg-white rounded-2xl p-8 border border-slate-100 shadow-sm hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300 flex flex-col justify-between group">
+                    <div class="space-y-5">
+                        <div class="w-16 h-16 bg-sky-100 text-sky-600 rounded-full flex items-center justify-center text-2xl group-hover:bg-sky-600 group-hover:text-white transition-colors duration-300">
+                            <i class="fa-solid fa-microscope"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-800 group-hover:text-sky-600 transition-colors">
+                            Endodoncia y Periodoncia
+                        </h3>
+                        <p class="text-slate-600 text-sm leading-relaxed">
+                            Tratamientos de conducto indoloros microscópicos y prevención avanzada de enfermedades periodontales para salvar y conservar tus dientes.
+                        </p>
+                        <ul class="space-y-2 pt-2 border-t border-slate-100 text-sm text-slate-700 font-medium">
+                            <li class="flex items-center gap-2">
+                                <i class="fa-solid fa-circle-check text-emerald-500"></i>
+                                <span>Tratamiento de conducto indoloro</span>
+                            </li>
+                            <li class="flex items-center gap-2">
+                                <i class="fa-solid fa-circle-check text-emerald-500"></i>
+                                <span>Tratamiento especializado de encías</span>
+                            </li>
+                            <li class="flex items-center gap-2">
+                                <i class="fa-solid fa-circle-check text-emerald-500"></i>
+                                <span>Conservación de piezas dentales</span>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="pt-6 mt-6 border-t border-slate-100">
+                        <a href="https://wa.me/541100000000?text=Hola,%20quisiera%20consultar%20por%20Endodoncia%20y%20Periodoncia" 
+                           target="_blank" 
+                           rel="noopener noreferrer"
+                           class="inline-flex items-center gap-2 font-bold text-sky-600 group-hover:text-teal-600 transition-colors text-sm">
+                            <span>Consultar por WhatsApp</span>
+                            <i class="fa-solid fa-arrow-right transform group-hover:translate-x-1.5 transition-transform duration-300"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Tarjeta 6: Urgencias Odontológicas -->
+                <div class="bg-white rounded-2xl p-8 border border-slate-100 shadow-sm hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300 flex flex-col justify-between group">
+                    <div class="space-y-5">
+                        <div class="w-16 h-16 bg-sky-100 text-sky-600 rounded-full flex items-center justify-center text-2xl group-hover:bg-sky-600 group-hover:text-white transition-colors duration-300">
+                            <i class="fa-solid fa-truck-medical"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-800 group-hover:text-sky-600 transition-colors">
+                            Urgencias Odontológicas
+                        </h3>
+                        <p class="text-slate-600 text-sm leading-relaxed">
+                            Atención médica prioritaria e inmediata para dolores agudos, traumatismos, roturas de prótesis o infecciones dentales en el mismo día.
+                        </p>
+                        <ul class="space-y-2 pt-2 border-t border-slate-100 text-sm text-slate-700 font-medium">
+                            <li class="flex items-center gap-2">
+                                <i class="fa-solid fa-circle-check text-emerald-500"></i>
+                                <span>Atención prioritaria sin demora</span>
+                            </li>
+                            <li class="flex items-center gap-2">
+                                <i class="fa-solid fa-circle-check text-emerald-500"></i>
+                                <span>Alivio inmediato del dolor agudo</span>
+                            </li>
+                            <li class="flex items-center gap-2">
+                                <i class="fa-solid fa-circle-check text-emerald-500"></i>
+                                <span>Guardia activa las 24 horas</span>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="pt-6 mt-6 border-t border-slate-100">
+                        <a href="https://wa.me/541100000000?text=Hola,%20necesito%20atenci%C3%B3n%20de%20URGENCIA" 
+                           target="_blank" 
+                           rel="noopener noreferrer"
+                           class="inline-flex items-center gap-2 font-bold text-sky-600 group-hover:text-teal-600 transition-colors text-sm">
+                            <span>Consultar por WhatsApp</span>
+                            <i class="fa-solid fa-arrow-right transform group-hover:translate-x-1.5 transition-transform duration-300"></i>
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- 5. SECCIÓN NUESTRO EQUIPO DE ESPECIALISTAS -->
+    <!-- ========================================== -->
+    <section id="profesionales" class="py-16 md:py-24 bg-white relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <!-- Encabezado de Sección -->
+            <div class="text-center max-w-3xl mx-auto space-y-4 mb-16">
+                <span class="text-sky-600 font-semibold tracking-wider uppercase text-sm block">
+                    CONOCÉ A NUESTRO STAFF
+                </span>
+                <h2 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 tracking-tight">
+                    Profesionales Comprometidos con tu Salud
+                </h2>
+                <p class="text-base sm:text-lg text-slate-600 leading-relaxed">
+                    Nuestro equipo está compuesto por odontólogos graduados en las universidades más prestigiosas, en permanente formación internacional para brindarte diagnósticos certeros y tratamientos de excelencia.
+                </p>
+            </div>
+
+            <!-- Grilla de 3 Odontólogos -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                
+                <!-- Médico 1 -->
+                <div class="bg-slate-50/70 rounded-2xl overflow-hidden border border-slate-100 shadow-sm hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300 flex flex-col group">
+                    <div class="relative overflow-hidden h-72">
+                        <img src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&w=600&q=80" 
+                             alt="Dra. Sofía Martínez - Odontóloga Especialista" 
+                             class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500 ease-out" />
+                        <div class="absolute inset-0 bg-gradient-to-t from-slate-900/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                        <span class="absolute top-4 right-4 bg-white/90 backdrop-blur-md text-sky-700 font-bold text-xs px-3 py-1.5 rounded-full shadow-sm border border-sky-100 flex items-center gap-1.5">
+                            <i class="fa-solid fa-award text-amber-500"></i>
+                            12 años de trayectoria
+                        </span>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col justify-between space-y-4">
+                        <div>
+                            <div class="flex items-center justify-between mb-1">
+                                <h3 class="text-xl font-bold text-slate-900 group-hover:text-sky-600 transition-colors">
+                                    Dra. Sofía Martínez
+                                </h3>
+                                <span class="text-xs font-semibold text-slate-500 bg-slate-200/60 px-2.5 py-1 rounded-md">M.N. 45.890</span>
+                            </div>
+                            <p class="text-sky-600 font-semibold text-sm mb-3">
+                                Especialista en Ortodoncia e Invisalign
+                            </p>
+                            <p class="text-slate-600 text-xs sm:text-sm leading-relaxed">
+                                Certificada internacionalmente en Alineadores Invisibles Invisalign Doctor Platinum. Apasionada por la estética dental y la corrección funcional de la mordida.
+                            </p>
+                        </div>
+                        <div class="pt-4 border-t border-slate-200/60">
+                            <a href="https://wa.me/541100000000?text=Hola,%20quisiera%20agendar%20un%20turno%20con%20la%20Dra.%20Sof%C3%ADa%20Mart%C3%ADnez" 
+                               target="_blank" 
+                               rel="noopener noreferrer"
+                               class="w-full inline-flex items-center justify-center gap-2 bg-sky-50 hover:bg-sky-600 text-sky-700 hover:text-white font-bold py-3 px-4 rounded-xl transition-all duration-300 text-sm">
+                                <i class="fa-regular fa-calendar-check"></i>
+                                <span>Ver agenda de turnos</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Médico 2 -->
+                <div class="bg-slate-50/70 rounded-2xl overflow-hidden border border-slate-100 shadow-sm hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300 flex flex-col group">
+                    <div class="relative overflow-hidden h-72">
+                        <img src="https://images.unsplash.com/photo-1622253692010-333f2da6031d?auto=format&fit=crop&w=600&q=80" 
+                             alt="Dr. Alejandro Benítez - Cirujano Implantólogo" 
+                             class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500 ease-out" />
+                        <div class="absolute inset-0 bg-gradient-to-t from-slate-900/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                        <span class="absolute top-4 right-4 bg-white/90 backdrop-blur-md text-sky-700 font-bold text-xs px-3 py-1.5 rounded-full shadow-sm border border-sky-100 flex items-center gap-1.5">
+                            <i class="fa-solid fa-award text-amber-500"></i>
+                            15 años de trayectoria
+                        </span>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col justify-between space-y-4">
+                        <div>
+                            <div class="flex items-center justify-between mb-1">
+                                <h3 class="text-xl font-bold text-slate-900 group-hover:text-sky-600 transition-colors">
+                                    Dr. Alejandro Benítez
+                                </h3>
+                                <span class="text-xs font-semibold text-slate-500 bg-slate-200/60 px-2.5 py-1 rounded-md">M.P. 12.430</span>
+                            </div>
+                            <p class="text-sky-600 font-semibold text-sm mb-3">
+                                Implantes & Cirugía Maxilofacial
+                            </p>
+                            <p class="text-slate-600 text-xs sm:text-sm leading-relaxed">
+                                Especialista en regeneración ósea avanzada y rehabilitación sobre implantes con cirugía guiada por computadora de mínima invasión.
+                            </p>
+                        </div>
+                        <div class="pt-4 border-t border-slate-200/60">
+                            <a href="https://wa.me/541100000000?text=Hola,%20quisiera%20agendar%20un%20turno%20con%20el%20Dr.%20Alejandro%20Ben%C3%ADtez" 
+                               target="_blank" 
+                               rel="noopener noreferrer"
+                               class="w-full inline-flex items-center justify-center gap-2 bg-sky-50 hover:bg-sky-600 text-sky-700 hover:text-white font-bold py-3 px-4 rounded-xl transition-all duration-300 text-sm">
+                                <i class="fa-regular fa-calendar-check"></i>
+                                <span>Ver agenda de turnos</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Médico 3 -->
+                <div class="bg-slate-50/70 rounded-2xl overflow-hidden border border-slate-100 shadow-sm hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300 flex flex-col group">
+                    <div class="relative overflow-hidden h-72">
+                        <img src="https://images.unsplash.com/photo-1594824813566-7885a3977348?auto=format&fit=crop&w=600&q=80" 
+                             alt="Dra. Valentina Ríos - Estética & Odontopediatría" 
+                             class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500 ease-out" />
+                        <div class="absolute inset-0 bg-gradient-to-t from-slate-900/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                        <span class="absolute top-4 right-4 bg-white/90 backdrop-blur-md text-sky-700 font-bold text-xs px-3 py-1.5 rounded-full shadow-sm border border-sky-100 flex items-center gap-1.5">
+                            <i class="fa-solid fa-award text-amber-500"></i>
+                            8 años de trayectoria
+                        </span>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col justify-between space-y-4">
+                        <div>
+                            <div class="flex items-center justify-between mb-1">
+                                <h3 class="text-xl font-bold text-slate-900 group-hover:text-sky-600 transition-colors">
+                                    Dra. Valentina Ríos
+                                </h3>
+                                <span class="text-xs font-semibold text-slate-500 bg-slate-200/60 px-2.5 py-1 rounded-md">M.N. 51.204</span>
+                            </div>
+                            <p class="text-sky-600 font-semibold text-sm mb-3">
+                                Estética Dental & Odontopediatría
+                            </p>
+                            <p class="text-slate-600 text-xs sm:text-sm leading-relaxed">
+                                Experta en diseño digital de sonrisa, blanqueamiento láser y atención odontopediátrica orientada al bienestar y la empatía con los niños.
+                            </p>
+                        </div>
+                        <div class="pt-4 border-t border-slate-200/60">
+                            <a href="https://wa.me/541100000000?text=Hola,%20quisiera%20agendar%20un%20turno%20con%20la%20Dra.%20Valentina%20R%C3%ADos" 
+                               target="_blank" 
+                               rel="noopener noreferrer"
+                               class="w-full inline-flex items-center justify-center gap-2 bg-sky-50 hover:bg-sky-600 text-sky-700 hover:text-white font-bold py-3 px-4 rounded-xl transition-all duration-300 text-sm">
+                                <i class="fa-regular fa-calendar-check"></i>
+                                <span>Ver agenda de turnos</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- 6. SECCIÓN TECNOLOGÍA & INSTALACIONES     -->
+    <!-- ========================================== -->
+    <section id="instalaciones" class="py-16 md:py-24 bg-slate-50 relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-12 items-center">
+                
+                <!-- Columna Izquierda: Texto y características (7 columnas en desktop) -->
+                <div class="lg:col-span-7 space-y-6">
+                    <div>
+                        <span class="text-sky-600 font-semibold tracking-wider uppercase text-sm block mb-2">
+                            INSTALACIONES DE VANGUARDIA
+                        </span>
+                        <h2 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 tracking-tight leading-tight">
+                            Equipamiento Digital para Tratamientos Más Rápidos y Precisos
+                        </h2>
+                    </div>
+
+                    <p class="text-base sm:text-lg text-slate-600 leading-relaxed font-normal">
+                        Diseñamos nuestras clínicas combinando la calidez de un ambiente confortable con la tecnología médica más avanzada de la región. Nuestro objetivo es que cada visita sea una experiencia sin dolor y sin estrés.
+                    </p>
+
+                    <!-- Lista de 4 características destacadas -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 pt-4">
+                        
+                        <!-- Ítem 1 -->
+                        <div class="bg-white p-5 rounded-2xl border border-slate-100 shadow-sm hover:shadow-md transition-shadow flex items-start gap-4">
+                            <div class="w-12 h-12 rounded-xl bg-sky-100 text-sky-600 flex items-center justify-center text-xl shrink-0">
+                                <i class="fa-solid fa-cube"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-slate-900 text-base mb-1">Escáner Intraoral 3D</h4>
+                                <p class="text-slate-600 text-xs leading-relaxed">
+                                    Chau a las molestas impresiones de pasta tradicionales. Escaneo digital en 3 minutos.
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Ítem 2 -->
+                        <div class="bg-white p-5 rounded-2xl border border-slate-100 shadow-sm hover:shadow-md transition-shadow flex items-start gap-4">
+                            <div class="w-12 h-12 rounded-xl bg-teal-100 text-teal-600 flex items-center justify-center text-xl shrink-0">
+                                <i class="fa-solid fa-x-ray"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-slate-900 text-base mb-1">Radiografía Digital</h4>
+                                <p class="text-slate-600 text-xs leading-relaxed">
+                                    Mínima radiación y diagnósticos panorámicos instantáneos en pantalla HD.
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Ítem 3 -->
+                        <div class="bg-white p-5 rounded-2xl border border-slate-100 shadow-sm hover:shadow-md transition-shadow flex items-start gap-4">
+                            <div class="w-12 h-12 rounded-xl bg-emerald-100 text-emerald-600 flex items-center justify-center text-xl shrink-0">
+                                <i class="fa-solid fa-heart-pulse"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-slate-900 text-base mb-1">Sedación Consciente</h4>
+                                <p class="text-slate-600 text-xs leading-relaxed">
+                                    Quirófano propio y máximo confort para pacientes con ansiedad o fobia dental.
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Ítem 4 -->
+                        <div class="bg-white p-5 rounded-2xl border border-slate-100 shadow-sm hover:shadow-md transition-shadow flex items-start gap-4">
+                            <div class="w-12 h-12 rounded-xl bg-indigo-100 text-indigo-600 flex items-center justify-center text-xl shrink-0">
+                                <i class="fa-solid fa-couch"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-slate-900 text-base mb-1">Instalaciones Accesibles</h4>
+                                <p class="text-slate-600 text-xs leading-relaxed">
+                                    Sillones ergométricos de última generación y salas de espera climatizadas con Wi-Fi.
+                                </p>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- Columna Derecha: Galería / Composición de imágenes (5 columnas en desktop) -->
+                <div class="lg:col-span-5 relative">
+                    <div class="grid grid-cols-2 gap-4 relative">
+                        
+                        <!-- Imagen 1 Grande -->
+                        <div class="col-span-2 rounded-3xl overflow-hidden shadow-xl border-4 border-white group">
+                            <img src="https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?auto=format&fit=crop&w=800&q=80" 
+                                 alt="Consultorio Odontológico Moderno Clínica OdontoSalud" 
+                                 class="w-full h-64 sm:h-80 object-cover transform group-hover:scale-105 transition-transform duration-700" />
+                        </div>
+
+                        <!-- Imagen 2 Pequeña Izquierda -->
+                        <div class="rounded-2xl overflow-hidden shadow-lg border-4 border-white group">
+                            <img src="https://images.unsplash.com/photo-1606811841689-23dfddce3e95?auto=format&fit=crop&w=600&q=80" 
+                                 alt="Equipamiento dental 3D" 
+                                 class="w-full h-44 sm:h-52 object-cover transform group-hover:scale-105 transition-transform duration-700" />
+                        </div>
+
+                        <!-- Card Flotante de Garantía / Certificación -->
+                        <div class="bg-gradient-to-br from-sky-600 to-teal-500 text-white rounded-2xl p-5 shadow-xl flex flex-col justify-between">
+                            <div class="w-10 h-10 rounded-xl bg-white/20 flex items-center justify-center text-xl text-white mb-2">
+                                <i class="fa-solid fa-shield-halved"></i>
+                            </div>
+                            <div>
+                                <span class="block text-2xl font-black">100%</span>
+                                <span class="text-xs font-semibold text-sky-100">Normas Bioseguridad ISO 9001</span>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Script simple para toggle de menú hamburguesa en mobile -->
+    <script>
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+    </script>
+</body>
+</html>
